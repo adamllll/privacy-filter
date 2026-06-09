@@ -38,7 +38,9 @@ func toProto(res filter.Result, t0 time.Time) *pb.RedactResponse {
 			Type:  e.Type,
 			Start: int32(e.Start),
 			End:   int32(e.End),
-			Text:  e.Text,
+			// Do not echo raw PII/secrets back to service clients. Keep the
+			// field empty for wire compatibility with the existing proto.
+			Text: "",
 		}
 	}
 	return &pb.RedactResponse{

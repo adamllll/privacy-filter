@@ -51,4 +51,9 @@ func TestGRPCRedact(t *testing.T) {
 	if !resp.GetHit() || resp.GetCount() < 2 {
 		t.Errorf("hit/count 不对: hit=%v count=%d", resp.GetHit(), resp.GetCount())
 	}
+	for _, e := range resp.GetEntities() {
+		if e.GetText() != "" {
+			t.Errorf("gRPC 响应不应回显敏感原文: %q", e.GetText())
+		}
+	}
 }

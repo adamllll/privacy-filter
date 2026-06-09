@@ -81,10 +81,11 @@ forwardToLLM(res.Redacted)                    // 用脱敏后的文本转发给 
 curl http://127.0.0.1:8088/health
 curl -X POST http://127.0.0.1:8088/redact -H 'Content-Type: application/json' \
   -d '{"text":"我的邮箱是 a@b.com，密码是 Hunter2xy"}'
-# {"redacted":"我的邮箱是 [邮箱]，密码是 [密钥]","hit":true,"count":2,"entities":[...],"elapsed_ms":0.08}
+# {"redacted":"我的邮箱是 [邮箱]，密码是 [密钥]","hit":true,"count":2,"entities":[{"type":"[邮箱]","start":15,"end":22}],"elapsed_ms":0.08}
 ```
 
 接口：`GET /health`、`POST /redact`、`POST /redact/batch`（`{"texts":[...]}`）。
+服务响应不会回显原始敏感文本；`entities` 只包含类型和字节偏移，避免日志或上游转发二次泄漏。
 
 ## 用法 3：gRPC 服务
 
@@ -104,8 +105,11 @@ protoc -I. --go_out=. --go_opt=module=privacyfilter \
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
+| `PF_HOST` | `127.0.0.1` | HTTP 监听地址；容器内可设 `0.0.0.0` |
 | `PF_PORT` | `8088` | HTTP 监听端口 |
+| `PF_GRPC_HOST` | `127.0.0.1` | gRPC 监听地址；容器内可设 `0.0.0.0` |
 | `PF_GRPC_PORT` | `8089` | gRPC 监听端口 |
+| `PF_MAX_BODY_BYTES` | `1048576` | HTTP 请求体上限，默认 1MiB |
 | `PF_GITLEAKS_TOML` | `rules/gitleaks.toml` | gitleaks 规则文件路径 |
 
 ## 性能（本机 benchmark，合成的高密度 PII 文本，属最坏情况）

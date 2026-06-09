@@ -12,7 +12,7 @@ import (
 
 func main() {
 	tomlPath := envOr("PF_GITLEAKS_TOML", "rules/gitleaks.toml")
-	addr := ":" + envOr("PF_PORT", "8088")
+	addr := envOr("PF_HOST", "127.0.0.1") + ":" + envOr("PF_PORT", "8088")
 
 	f, err := filter.New(tomlPath)
 	if err != nil {

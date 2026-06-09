@@ -21,7 +21,7 @@ message Entity {
   string type = 1;
   int32 start = 2;
   int32 end = 3;
-  string text = 4;
+  string text = 4; // deprecated: 服务响应不回显原始敏感文本，保持为空。
 }
 
 message RedactResponse {

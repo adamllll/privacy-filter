@@ -12,8 +12,10 @@ services:
     entrypoint: ["/server-grpc"]
     networks: [infrastructure]
     ports:
-      - "8089:8089"       # 仅本机直接连用，生产可以删掉只走内部网络
+      - "127.0.0.1:8089:8089"       # 仅本机直接连用，生产可以删掉只走内部网络
     environment:
+      PF_GRPC_HOST: "0.0.0.0"
       PF_GRPC_PORT: "8089"
       PF_GITLEAKS_TOML: "/rules/gitleaks.toml"
+      PF_MAX_BODY_BYTES: "1048576"
     restart: unless-stopped

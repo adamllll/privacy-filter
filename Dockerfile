@@ -15,6 +15,9 @@ RUN go build -ldflags="-s -w" -o /out/server-http  ./cmd/http && \
 # ---- 运行 ----
 FROM alpine
 
+ENV PF_HOST=0.0.0.0 \
+    PF_GRPC_HOST=0.0.0.0
+
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories
 RUN apk upgrade --no-cache \
     && apk add --no-cache ca-certificates \

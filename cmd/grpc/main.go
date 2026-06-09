@@ -14,7 +14,7 @@ import (
 
 func main() {
 	tomlPath := envOr("PF_GITLEAKS_TOML", "rules/gitleaks.toml")
-	addr := ":" + envOr("PF_GRPC_PORT", "8089")
+	addr := envOr("PF_GRPC_HOST", "127.0.0.1") + ":" + envOr("PF_GRPC_PORT", "8089")
 
 	f, err := filter.New(tomlPath)
 	if err != nil {
